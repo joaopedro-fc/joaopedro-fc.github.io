@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth travado">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ================================================================
+       PORTFÓLIO v2 (estilo cinematográfico) — João Pedro Figueredo da Cunha
+       Procure por "EDITAR" (Ctrl+F) para achar todos os pontos de troca.
+       FOTO: salve sua foto recortada (PNG com fundo transparente) como
+       "foto.png" na mesma pasta deste arquivo.
+       ================================================================ -->
+
+  <title>Portfólio — João Pedro</title>
+  <meta name="description" content="Estudante de Inteligência Artificial (UFT) construindo soluções orientadas a dados, automação e modelos preditivos." />
+  <meta property="og:title" content="João Pedro Figueredo da Cunha — IA & Dados" />
+  <meta property="og:description" content="Portfólio de projetos em Python, engenharia de dados, automação e Machine Learning." />
+  <!-- EDITAR: imagem de prévia para LinkedIn/WhatsApp (1200×630) -->
+  <!-- <meta property="og:image" content="https://seusite.com/og-image.png" /> -->
+  <meta name="theme-color" content="#0A0A0B" />
+
+  <!-- Fontes: Anton (títulos condensados), Inter (texto), JetBrains Mono (tags), Caveat (manuscrito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0A0A0B', card: '#141417', line: '#27272A',
+            ink: '#F4F4F5', muted: '#A1A1AA', accent: '#3B82F6', cyan: '#06B6D4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Anton', 'Impact', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            script: ['Caveat', 'cursive'],
+          },
+          maxWidth: { content: '76rem' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { background: #0A0A0B; }
+    body { -webkit-font-smoothing: antialiased; }
+    ::selection { background: rgba(59,130,246,.35); color: #fff; }
+    :focus-visible { outline: 2px solid #06B6D4; outline-offset: 3px; border-radius: 4px; }
+
+    .display { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .005em; line-height: .95; }
+    .text-gradient { background: linear-gradient(90deg,#3B82F6,#06B6D4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Grade técnica do fundo */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(39,39,42,.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39,39,42,.5) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+    }
+
+    /* Palavra gigante atrás da foto */
+    .giant {
+      font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; line-height: 1; padding-top: .14em;
+      font-size: clamp(3rem, 14vw, 13rem); letter-spacing: -.01em; white-space: nowrap;
+      word-spacing: max(.85em, 4.5rem); /* espaço entre JOÃO e PEDRO, onde fica a foto */
+      background: linear-gradient(180deg, #3B82F6 0%, #06B6D4 70%, rgba(6,182,212,0) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      user-select: none;
+    }
+
+    /* Marcadores "+" decorativos */
+    .cross { position: absolute; width: 14px; height: 14px; color: #52525B; pointer-events: none; }
+    .cross::before, .cross::after { content: ''; position: absolute; background: currentColor; }
+    .cross::before { left: 6px; top: 0; width: 2px; height: 14px; }
+    .cross::after  { top: 6px; left: 0; height: 2px; width: 14px; }
+
+    /* Card com borda luminosa que segue o mouse */
+    .glow-card { position: relative; isolation: isolate; }
+    .glow-card::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit; z-index: -1;
+      background: radial-gradient(360px circle at var(--x,50%) var(--y,50%), rgba(6,182,212,.6), rgba(59,130,246,.25) 35%, transparent 65%);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .glow-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: #141417; }
+    .glow-card:hover::before, .glow-card:focus-within::before { opacity: 1; }
+
+    /* Entrada ao rolar */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Faixa de tecnologias rolando */
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .marquee { animation: marquee 32s linear infinite; }
+    .marquee-wrap:hover .marquee { animation-play-state: paused; }
+
+    @keyframes ping { 75%,100% { transform: scale(2.2); opacity: 0; } }
+    .ping { animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
+
+    /* Link ativo da navbar */
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: #3B82F6; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-link.active { color: #F4F4F5; }
+    .nav-link.active::after { transform: scaleX(1); }
+
+    /* Comparador antes/depois */
+    .compare { --pos: 50%; }
+    .compare .after { clip-path: inset(0 0 0 var(--pos)); }
+    .compare .handle { left: var(--pos); }
+    .compare input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; cursor: ew-resize; }
+    .compare input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100vh; background: transparent; }
+    .compare input[type=range]::-moz-range-thumb { width: 44px; height: 100vh; background: transparent; border: 0; }
+
+    /* Canvas das setinhas: por cima de tudo, sem bloquear cliques */
+    #swarm { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+    /* ---------- Tela de entrada ---------- */
+    #intro { position: fixed; inset: 0; z-index: 55; background: #0A0A0B; transition: clip-path .9s cubic-bezier(.77,0,.18,1); clip-path: inset(0 0 0 0); }
+    #intro.saindo { clip-path: inset(0 0 100% 0); }
+    #intro .intro-in { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    #intro.pronto .intro-in { opacity: 1; transform: none; }
+    #intro-bar { transform-origin: left; transform: scaleX(var(--p, 0)); }
+    html.travado, html.travado body { overflow: hidden; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="bg-base text-ink font-sans leading-relaxed">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-card focus:px-4 focus:py-2 focus:rounded-lg">Pular para o conteúdo</a>
+
+  <!-- Setinhas (enxame de cursores) -->
+  <canvas id="swarm" aria-hidden="true"></canvas>
+
+  <!-- =================================================================
+       TELA DE ENTRADA — "Vamos iniciar"
+       ================================================================= -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Boas-vindas ao portfólio">
+    <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <span class="cross left-[8%] top-[18%]"></span><span class="cross right-[10%] top-[26%]"></span>
+    <span class="cross left-[18%] bottom-[16%]"></span><span class="cross right-[16%] bottom-[22%]"></span>
+
+    <div class="relative flex h-full flex-col justify-between px-5 py-6 sm:px-10 sm:py-8">
+      <div class="flex items-start justify-between font-mono text-[11px] uppercase tracking-wider text-muted">
+        <p class="display text-xl normal-case tracking-wide text-ink">João Pedro<span class="text-cyan">.</span></p>
+        <p class="text-right">Portfólio <span id="intro-ano"></span><br/><span class="text-cyan">IA · Dados · Automação</span></p>
+      </div>
+
+      <div class="mx-auto w-full max-w-3xl text-center">
+        <p class="intro-in relative z-10 font-script text-3xl text-muted sm:text-4xl">bem-vindo ao meu</p>
+        <h2 class="intro-in display mt-3 pt-[.12em] !leading-[1.05] text-[clamp(3.2rem,11vw,8rem)] sm:mt-4">Portfólio<span class="text-cyan">.</span></h2>
+        <p class="intro-in mx-auto mt-4 max-w-md text-[15px] text-muted">Projetos em Inteligência Artificial, dados e automação — construídos bloco a bloco.</p>
+
+        <!-- Carregando -->
+        <div id="intro-load" class="mx-auto mt-10 w-full max-w-xs">
+          <div class="flex justify-between font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span>carregando</span><span id="intro-pct">0%</span>
+          </div>
+          <div class="mt-2 h-px w-full bg-line"><div id="intro-bar" class="h-px w-full bg-gradient-to-r from-accent to-cyan"></div></div>
+        </div>
+
+        <!-- Botão -->
+        <button id="intro-btn" class="intro-in group mx-auto mt-8 hidden items-center gap-3 border border-accent bg-accent/10 px-7 py-4 font-semibold text-ink transition hover:bg-accent hover:text-white">
+          Vamos iniciar
+          <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="flex items-end justify-between font-mono text-[11px] uppercase tracking-wider text-muted">
+        <p>Palmas — TO</p>
+        <p class="hidden sm:block">pressione <span class="border border-line px-1.5 py-0.5 text-ink">Enter</span> para começar</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       NAVBAR
+       ================================================================= -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300">
+    <nav class="mx-auto flex h-16 max-w-content items-center justify-between px-5 sm:px-8" aria-label="Navegação principal">
+      <a href="#topo" class="display text-xl tracking-wide">João Pedro<span class="text-cyan">.</span></a>
+
+      <ul class="hidden items-center gap-8 text-[13px] text-muted lg:flex">
+        <li><a href="#projetos"   class="nav-link transition-colors hover:text-ink">Projetos</a></li>
+        <li><a href="#conquistas" class="nav-link transition-colors hover:text-ink">Conquistas</a></li>
+        <li><a href="#sobre"      class="nav-link transition-colors hover:text-ink">Sobre</a></li>
+        <li><a href="#trajetoria" class="nav-link transition-colors hover:text-ink">Trajetória</a></li>
+        <li><a href="#contato"    class="nav-link transition-colors hover:text-ink">Contato</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <!-- EDITAR: link do currículo (arquivo "curriculo.pdf" na mesma pasta) -->
+        <a href="curriculo.pdf" target="_blank" rel="noopener" class="hidden items-center gap-2 font-mono text-xs text-muted transition hover:text-ink sm:inline-flex">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+          currículo
+        </a>
+        <a href="#contato" class="hidden items-center gap-1.5 rounded-md border border-line bg-card px-3.5 py-1.5 text-xs font-semibold transition hover:border-accent sm:inline-flex">
+          Vamos conversar <span aria-hidden="true">→</span>
+        </a>
+        <button id="menu-btn" class="grid h-9 w-9 place-items-center rounded-md border border-line bg-card lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-line bg-base/95 backdrop-blur-xl lg:hidden">
+      <ul class="mx-auto flex max-w-content flex-col px-5 py-4 text-muted">
+        <li><a href="#projetos"   class="block py-2.5 hover:text-ink">Projetos</a></li>
+        <li><a href="#conquistas" class="block py-2.5 hover:text-ink">Conquistas</a></li>
+        <li><a href="#sobre"      class="block py-2.5 hover:text-ink">Sobre</a></li>
+        <li><a href="#trajetoria" class="block py-2.5 hover:text-ink">Trajetória</a></li>
+        <li><a href="#contato"    class="block py-2.5 hover:text-ink">Contato</a></li>
+        <li><a href="curriculo.pdf" target="_blank" rel="noopener" class="mt-2 block rounded-md border border-line bg-card px-4 py-2.5 text-center text-ink">Baixar currículo</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- =================================================================
+         HERO — nome gigante atrás da foto
+         ================================================================= -->
+    <section id="topo" class="relative overflow-hidden pt-16 lg:min-h-[100svh]">
+      <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <span class="cross left-[6%] top-[22%]"></span><span class="cross right-[8%] top-[30%]"></span>
+      <span class="cross left-[46%] top-[14%] hidden lg:block"></span><span class="cross right-[24%] bottom-[18%] hidden lg:block"></span>
+
+      <div class="relative mx-auto max-w-content px-5 sm:px-8">
+        <!-- Topo: tags -->
+        <div data-label="Topo" class="reveal relative z-20 flex items-start justify-between pt-6 font-mono text-[11px] uppercase tracking-wider text-muted">
+          <div>
+            <p class="text-cyan">Inteligência Artificial / Dados</p>
+            <p>Palmas — TO, Brasil</p>
+          </div>
+        </div>
+
+        <!-- Palco: palavra gigante + foto -->
+        <div data-label="Hero" class="reveal relative h-[62svh] min-h-[380px] lg:h-[calc(100svh-7.5rem)] lg:min-h-[560px]">
+          <!-- EDITAR: palavra gigante do fundo -->
+          <span id="giant" class="giant absolute inset-x-0 top-[3%] text-center" aria-hidden="true"><span id="giant-a">João</span> <span id="giant-b">Pedro</span></span>
+
+          <!-- EDITAR: FOTO — salve como "foto.png" (fundo transparente, retrato da cintura pra cima) -->
+          <img src="foto.png" alt="Foto de João Pedro Figueredo da Cunha"
+               class="absolute bottom-0 left-1/2 lg:left-[56%] z-10 h-[88%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom [filter:drop-shadow(0_0_28px_rgba(59,130,246,.35))_drop-shadow(0_20px_40px_rgba(0,0,0,.8))]"
+               onerror="this.remove(); document.getElementById('photo-fallback').classList.remove('hidden');" />
+          <!-- Placeholder exibido enquanto a foto não existir -->
+          <div id="photo-fallback" class="absolute bottom-0 left-1/2 z-10 hidden h-[80%] w-[min(70vw,380px)] -translate-x-1/2" aria-hidden="true">
+            <svg viewBox="0 0 200 260" class="h-full w-full" preserveAspectRatio="xMidYMax meet">
+              <defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27272A"/><stop offset="1" stop-color="#141417"/></linearGradient></defs>
+              <circle cx="100" cy="78" r="44" fill="url(#sil)" stroke="#3f3f46"/>
+              <path d="M18 260c0-62 37-104 82-104s82 42 82 104z" fill="url(#sil)" stroke="#3f3f46"/>
+              <text x="100" y="215" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#71717a">foto.png</text>
+            </svg>
+          </div>
+          <!-- Esmaecer a base da foto -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-base via-base/70 to-transparent"></div>
+
+          <!-- Texto à direita (desktop) -->
+          <div class="absolute right-0 top-[38%] z-20 hidden max-w-[12rem] text-right lg:block">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-muted">// cada dado,</p>
+            <p class="text-sm text-ink">uma decisão diferente.</p>
+          </div>
+        </div>
+
+        <!-- Bloco de apresentação (sobrepõe a foto no desktop) -->
+        <div data-label="Apresentação" class="reveal relative z-20 -mt-24 pb-16 lg:absolute lg:bottom-14 lg:left-8 lg:mt-0 lg:max-w-[38rem] lg:pb-0">
+          <p class="font-script text-4xl text-ink sm:text-5xl">Olá, eu sou</p>
+          <h1 class="display mt-1 text-5xl sm:text-6xl lg:text-[3.6rem]">João Pedro<br/>Figueredo da Cunha<span class="text-cyan">.</span></h1>
+          <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
+            <span class="border border-accent/60 bg-accent/10 px-2 py-1 text-cyan">Estudante de IA</span>
+            <span class="border border-accent/60 bg-accent/10 px-2 py-1 text-cyan">Dados &amp; Automação</span>
+          </div>
+          <p class="mt-5 max-w-md text-[15px] text-muted">
+            <!-- EDITAR: subtítulo -->
+            Construo soluções orientadas a dados, automação e modelos preditivos — com foco prático em
+            <span class="text-ink">Python</span>, <span class="text-ink">engenharia de dados</span> e <span class="text-ink">software</span>.
+          </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="#projetos" class="group inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500">
+              Ver Projetos <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contato" class="inline-flex items-center justify-center border border-line bg-card/80 px-5 py-3 text-sm font-semibold backdrop-blur transition hover:border-zinc-500">Entrar em Contato</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         01 / PROJETOS
+         Para um 4º projeto: copie um <article> inteiro e cole abaixo.
+         ================================================================= -->
+    <section id="projetos" class="relative scroll-mt-16 border-t border-line py-20 sm:py-28">
+      <div class="mx-auto max-w-content px-5 sm:px-8">
+        <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[.2em] text-muted">01 / Projetos em destaque</p>
+            <h2 class="display mt-3 text-5xl sm:text-6xl">Projetos que <span class="text-gradient">falam.</span></h2>
+          </div>
+          <a href="https://github.com/joaopedro-fc?tab=repositories" target="_blank" rel="noopener" class="font-mono text-xs uppercase tracking-wider text-muted transition hover:text-ink">ver todos no GitHub ↗</a>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- PROJETO 01 — SITRIB -->
+          <article class="reveal glow-card group flex flex-col overflow-hidden rounded-lg border border-line" data-label="Card · SITRIB">
+            <div class="relative aspect-video overflow-hidden border-b border-line bg-base" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="h-full w-full transition-transform duration-500 group-hover:scale-[1.05]">
+                <text x="16" y="24" fill="#71717a" font-family="JetBrains Mono" font-size="9">risco de inadimplência · macrozonas</text>
+                <g fill="#27272A"><rect x="16" y="40" width="200" height="12" rx="2"/><rect x="16" y="62" width="200" height="12" rx="2"/><rect x="16" y="84" width="200" height="12" rx="2"/><rect x="16" y="106" width="200" height="12" rx="2"/></g>
+                <rect x="16" y="40" width="168" height="12" rx="2" fill="#3B82F6"/><rect x="16" y="62" width="122" height="12" rx="2" fill="#3B82F6" opacity=".8"/>
+                <rect x="16" y="84" width="84" height="12" rx="2" fill="#06B6D4" opacity=".8"/><rect x="16" y="106" width="46" height="12" rx="2" fill="#06B6D4" opacity=".6"/>
+                <g font-family="JetBrains Mono" font-size="9" fill="#A1A1AA"><text x="226" y="50">alto</text><text x="226" y="72">médio</text><text x="226" y="94">baixo</text><text x="226" y="116">mínimo</text></g>
+                <g font-family="JetBrains Mono" font-size="9"><rect x="16" y="140" width="64" height="22" rx="4" fill="#141417" stroke="#27272A"/><text x="25" y="155" fill="#06B6D4">Pensar</text>
+                <text x="86" y="155" fill="#52525B">→</text><rect x="98" y="140" width="56" height="22" rx="4" fill="#141417" stroke="#27272A"/><text x="109" y="155" fill="#06B6D4">Agir</text>
+                <text x="160" y="155" fill="#52525B">→</text><rect x="172" y="140" width="76" height="22" rx="4" fill="#141417" stroke="#27272A"/><text x="180" y="155" fill="#06B6D4">Observar</text></g>
+              </svg>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-baseline gap-3">
+                <span class="display text-4xl text-accent">01</span>
+                <h3 class="text-lg font-semibold leading-tight">SITRIB — Inteligência Tributária</h3>
+              </div>
+              <p class="mt-1 font-mono text-[11px] text-muted">Projeto Integrador · UFT · equipe de 5 · desenvolvedor</p>
+              <p class="mt-4 text-sm text-muted"><span class="text-ink">Problema:</span> a Secretaria de Finanças de Palmas cobrava todos os devedores do mesmo jeito, e uma execução fiscal custa em média R$ 4.500 — mais que muitas das dívidas.</p>
+              <p class="mt-2 text-sm text-muted"><span class="text-ink">Solução:</span> ETL dos dados públicos, Random Forest para prever inadimplência, fila de cobrança priorizada (Max-Heap) e LLM Gemini com ciclo ReAct, seguindo a LGPD.</p>
+              <ul class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-muted" aria-label="Tecnologias">
+                <li class="border border-line px-2 py-0.5">Python</li><li class="border border-line px-2 py-0.5">FastAPI</li><li class="border border-line px-2 py-0.5">PostgreSQL</li><li class="border border-line px-2 py-0.5">Random Forest</li><li class="border border-line px-2 py-0.5">LLM / ReAct</li><li class="border border-line px-2 py-0.5">Docker</li>
+              </ul>
+              <div class="mt-auto flex gap-2 pt-6 text-sm">
+                <a href="https://github.com/gabriellopes25-ribeiro/projetointegradorUFT" target="_blank" rel="noopener" class="flex-1 border border-line px-3 py-2 text-center transition hover:border-zinc-500">Código ↗</a>
+                <a href="https://sitrib-novo.srv2141829.hstgr.cloud/" target="_blank" rel="noopener" class="flex-1 bg-ink px-3 py-2 text-center font-medium text-base transition hover:bg-white">Ver online ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 02 — Agente de teste das Cartas de Serviço -->
+          <article class="reveal glow-card group flex flex-col overflow-hidden rounded-lg border border-line" data-label="Card · Agente QA">
+            <div class="relative aspect-video overflow-hidden border-b border-line bg-base p-4 font-mono text-[10px]" aria-hidden="true">
+              <div class="space-y-1.5 transition-transform duration-500 group-hover:scale-[1.04]">
+                <div class="flex justify-between text-muted"><span>carta de serviço</span><span>auditoria</span></div>
+                <div class="flex justify-between rounded bg-card px-2 py-1"><span>emissão de RG</span><span class="text-emerald-400">✓ ok</span></div>
+                <div class="flex justify-between rounded bg-card px-2 py-1"><span>2ª via IPVA</span><span class="text-red-400">✗ HTTP 404</span></div>
+                <div class="flex justify-between rounded bg-card px-2 py-1"><span>renovação CNH</span><span class="text-emerald-400">✓ ok</span></div>
+                <div class="flex justify-between rounded bg-card px-2 py-1"><span>matrícula escolar</span><span class="text-amber-400">! sem "Requisitos"</span></div>
+                <div class="flex justify-between rounded bg-card px-2 py-1"><span>certidão negativa</span><span class="text-amber-400">! link externo</span></div>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-baseline gap-3">
+                <span class="display text-4xl text-accent">02</span>
+                <h3 class="text-lg font-semibold leading-tight">Agente de Teste — Cartas de Serviço TO</h3>
+              </div>
+              <p class="mt-1 font-mono text-[11px] text-muted">QA · Portal de Serviços do Governo do Tocantins</p>
+              <p class="mt-4 text-sm text-muted"><span class="text-ink">Problema:</span> centenas de cartas de serviço do portal precisavam ser conferidas à mão — links quebrados, campos obrigatórios faltando, formulários fora do ar.</p>
+              <p class="mt-2 text-sm text-muted"><span class="text-ink">Solução:</span> agente assíncrono com Playwright que abre cada carta, checa status HTTP, título, campos e links, e consolida tudo num relatório Word.</p>
+              <ul class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-muted" aria-label="Tecnologias">
+                <li class="border border-line px-2 py-0.5">Python</li><li class="border border-line px-2 py-0.5">Playwright</li><li class="border border-line px-2 py-0.5">asyncio</li><li class="border border-line px-2 py-0.5">Pandas</li><li class="border border-line px-2 py-0.5">python-docx</li>
+              </ul>
+              <div class="mt-auto flex gap-2 pt-6 text-sm">
+                <a href="https://github.com/joaopedro-fc/Agente-de-teste-cartas-de-servi-os-Tocantins-" target="_blank" rel="noopener" class="flex-1 bg-ink px-3 py-2 text-center font-medium text-base transition hover:bg-white">Ver código ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 03 — Meu Dia -->
+          <article class="reveal glow-card group flex flex-col overflow-hidden rounded-lg border border-line md:col-span-2 lg:col-span-1" data-label="Card · Meu Dia">
+            <div class="relative grid aspect-video place-items-center overflow-hidden border-b border-line bg-base" aria-hidden="true">
+              <div class="w-[62%] space-y-2 font-mono text-[10px] transition-transform duration-500 group-hover:scale-[1.05]">
+                <div class="ml-auto w-fit rounded-lg rounded-br-sm bg-accent px-2.5 py-1.5 text-white">gastei 35,90 na farmácia no débito</div>
+                <div class="w-fit rounded-lg rounded-bl-sm border border-line bg-card px-2.5 py-1.5 text-zinc-300">✓ <span class="text-cyan">Saúde</span> · R$ 35,90 · débito</div>
+                <div class="ml-auto w-fit rounded-lg rounded-br-sm bg-accent px-2.5 py-1.5 text-white">reunião sexta 14h</div>
+                <div class="w-fit rounded-lg rounded-bl-sm border border-line bg-card px-2.5 py-1.5 text-zinc-300">✓ agenda · lembrete 13:30</div>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-baseline gap-3">
+                <span class="display text-4xl text-accent">03</span>
+                <h3 class="text-lg font-semibold leading-tight">Meu Dia — App Android</h3>
+              </div>
+              <p class="mt-1 font-mono text-[11px] text-muted">Projeto pessoal · APK gerado via GitHub Actions</p>
+              <p class="mt-4 text-sm text-muted"><span class="text-ink">Problema:</span> agenda, gastos e listas espalhados em apps diferentes, que ninguém atualiza porque dá trabalho.</p>
+              <p class="mt-2 text-sm text-muted"><span class="text-ink">Solução:</span> um assistente que entende frases comuns e vira compromisso, gasto ou lista — com finanças por categoria e lembretes, tudo salvo só no aparelho.</p>
+              <ul class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-muted" aria-label="Tecnologias">
+                <li class="border border-line px-2 py-0.5">JavaScript</li><li class="border border-line px-2 py-0.5">Capacitor</li><li class="border border-line px-2 py-0.5">Android</li><li class="border border-line px-2 py-0.5">Notificações</li><li class="border border-line px-2 py-0.5">GitHub Actions</li>
+              </ul>
+              <div class="mt-auto flex gap-2 pt-6 text-sm">
+                <a href="https://github.com/joaopedro-fc/app--meu-dia-" target="_blank" rel="noopener" class="flex-1 bg-ink px-3 py-2 text-center font-medium text-base transition hover:bg-white">Ver código ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Faixa de tecnologias (no vídeo: logos de clientes) -->
+        <div class="reveal mt-16">
+          <p class="font-mono text-[11px] uppercase tracking-[.2em] text-muted">Tecnologias com que trabalho</p>
+          <div class="marquee-wrap relative mt-5 overflow-hidden border-y border-line py-6 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+            <div class="marquee flex w-max gap-14 whitespace-nowrap">
+              <span class="display text-3xl text-zinc-500">Python</span><span class="display text-3xl text-zinc-500">SQL</span><span class="display text-3xl text-zinc-500">Pandas</span><span class="display text-3xl text-zinc-500">FastAPI</span><span class="display text-3xl text-zinc-500">PostgreSQL</span><span class="display text-3xl text-zinc-500">Playwright</span><span class="display text-3xl text-zinc-500">Machine Learning</span><span class="display text-3xl text-zinc-500">LLMs</span><span class="display text-3xl text-zinc-500">Docker</span><span class="display text-3xl text-zinc-500">Git</span><span class="display text-3xl text-zinc-500">JavaScript</span><span class="display text-3xl text-zinc-500">C</span>
+              <span class="display text-3xl text-zinc-500" aria-hidden="true">Python</span><span class="display text-3xl text-zinc-500" aria-hidden="true">SQL</span><span class="display text-3xl text-zinc-500" aria-hidden="true">Pandas</span><span class="display text-3xl text-zinc-500" aria-hidden="true">FastAPI</span><span class="display text-3xl text-zinc-500" aria-hidden="true">PostgreSQL</span><span class="display text-3xl text-zinc-500" aria-hidden="true">Playwright</span><span class="display text-3xl text-zinc-500" aria-hidden="true">Machine Learning</span><span class="display text-3xl text-zinc-500" aria-hidden="true">LLMs</span><span class="display text-3xl text-zinc-500" aria-hidden="true">Docker</span><span class="display text-3xl text-zinc-500" aria-hidden="true">Git</span><span class="display text-3xl text-zinc-500" aria-hidden="true">JavaScript</span><span class="display text-3xl text-zinc-500" aria-hidden="true">C</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 / CONQUISTAS
+         ================================================================= -->
+    <section id="conquistas" class="relative scroll-mt-16 border-t border-line py-20 sm:py-28">
+      <span class="cross left-[4%] top-16"></span><span class="cross right-[6%] bottom-16"></span>
+      <div class="mx-auto grid max-w-content gap-14 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr]">
+        <div class="reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[.2em] text-muted">02 / Trabalho &amp; reconhecimento</p>
+          <h2 class="display mt-3 text-5xl sm:text-6xl">O trabalho.<br/><span class="text-gradient">O reconhecimento.</span></h2>
+
+          <div class="mt-10 flex items-center gap-3">
+            <!-- Louros -->
+            <svg class="h-24 w-10 text-accent" viewBox="0 0 40 100" fill="currentColor" aria-hidden="true">
+              <path d="M30 98 C12 80 8 50 20 8" fill="none" stroke="currentColor" stroke-width="2"/>
+              <ellipse cx="22" cy="84" rx="4" ry="10" transform="rotate(-40 22 84)"/><ellipse cx="14" cy="68" rx="4" ry="10" transform="rotate(-25 14 68)"/>
+              <ellipse cx="11" cy="51" rx="4" ry="10" transform="rotate(-10 11 51)"/><ellipse cx="12" cy="34" rx="4" ry="9" transform="rotate(5 12 34)"/>
+              <ellipse cx="17" cy="18" rx="3.5" ry="8" transform="rotate(20 17 18)"/>
+              <ellipse cx="29" cy="74" rx="3.5" ry="8" transform="rotate(35 29 74)"/><ellipse cx="24" cy="56" rx="3.5" ry="8" transform="rotate(40 24 56)"/><ellipse cx="23" cy="38" rx="3" ry="7" transform="rotate(45 23 38)"/>
+            </svg>
+            <div class="text-center">
+              <!-- EDITAR: número total de conquistas -->
+              <p class="display text-8xl leading-none" data-count="4">4</p>
+              <p class="mt-1 font-mono text-[11px] uppercase tracking-wider text-cyan">Prêmios em olimpíadas</p>
+            </div>
+            <svg class="h-24 w-10 -scale-x-100 text-accent" viewBox="0 0 40 100" fill="currentColor" aria-hidden="true">
+              <path d="M30 98 C12 80 8 50 20 8" fill="none" stroke="currentColor" stroke-width="2"/>
+              <ellipse cx="22" cy="84" rx="4" ry="10" transform="rotate(-40 22 84)"/><ellipse cx="14" cy="68" rx="4" ry="10" transform="rotate(-25 14 68)"/>
+              <ellipse cx="11" cy="51" rx="4" ry="10" transform="rotate(-10 11 51)"/><ellipse cx="12" cy="34" rx="4" ry="9" transform="rotate(5 12 34)"/>
+              <ellipse cx="17" cy="18" rx="3.5" ry="8" transform="rotate(20 17 18)"/>
+              <ellipse cx="29" cy="74" rx="3.5" ry="8" transform="rotate(35 29 74)"/><ellipse cx="24" cy="56" rx="3.5" ry="8" transform="rotate(40 24 56)"/><ellipse cx="23" cy="38" rx="3" ry="7" transform="rotate(45 23 38)"/>
+            </svg>
+          </div>
+
+          <p class="mt-8 max-w-sm text-muted">Do serviço público digital ao centro acadêmico — e uma disciplina de estudo que vem das olimpíadas científicas nacionais.</p>
+        </div>
+
+        <!-- Lista de prêmios (EDITAR: confira os nomes completos de cada olimpíada) -->
+        <ol class="reveal divide-y divide-line border-y border-line" data-label="Lista · Reconhecimento">
+          <li class="px-0 pb-2 pt-1 font-mono text-[10px] uppercase tracking-wider text-muted sm:px-3">Trabalho &amp; liderança</li>
+          <li class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-card/60 sm:px-3">
+            <span class="font-mono text-xs text-muted">01</span>
+            <div><p class="text-lg font-semibold">Analista de QA / Homologação</p><p class="text-sm text-muted">Agência de Tecnologia da Informação do Tocantins (ATI) · Governo do Tocantins</p></div>
+            <span class="display text-4xl text-emerald-400 transition-colors group-hover:text-cyan">Atual</span>
+          </li>
+          <li class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-card/60 sm:px-3">
+            <span class="font-mono text-xs text-muted">02</span>
+            <div><p class="text-lg font-semibold">Diretor de Comunicações</p><p class="text-sm text-muted">Centro Acadêmico de Inteligência Artificial · UFT</p></div>
+            <span class="display text-4xl text-emerald-400 transition-colors group-hover:text-cyan">Atual</span>
+          </li>
+          <li class="px-0 pb-2 pt-6 font-mono text-[10px] uppercase tracking-wider text-muted sm:px-3">Olimpíadas científicas</li>
+          <li class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-card/60 sm:px-3">
+            <span class="font-mono text-xs text-muted">03</span>
+            <div><p class="text-lg font-semibold">2º Lugar Nacional</p><p class="text-sm text-muted">OBT — Olimpíada Brasileira de Tecnologia</p></div>
+            <span class="display text-4xl text-accent transition-colors group-hover:text-cyan">2024</span>
+          </li>
+          <li class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-card/60 sm:px-3">
+            <span class="font-mono text-xs text-muted">04</span>
+            <div><p class="text-lg font-semibold">Medalha de Bronze</p><p class="text-sm text-muted">OBBS — Olimpíada nacional</p></div>
+            <span class="display text-4xl text-accent transition-colors group-hover:text-cyan">2024</span>
+          </li>
+          <li class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-card/60 sm:px-3">
+            <span class="font-mono text-xs text-muted">05</span>
+            <div><p class="text-lg font-semibold">Menção Honrosa</p><p class="text-sm text-muted">OCQ — Olimpíada de Química</p></div>
+            <span class="display text-4xl text-accent transition-colors group-hover:text-cyan">2024</span>
+          </li>
+          <li class="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-card/60 sm:px-3">
+            <span class="font-mono text-xs text-muted">06</span>
+            <div><p class="text-lg font-semibold">Menção Honrosa</p><p class="text-sm text-muted">ONHB — Olimpíada Nacional em História do Brasil</p></div>
+            <span class="display text-4xl text-accent transition-colors group-hover:text-cyan">2024</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 / DO BRUTO AO ESTRUTURADO — comparador arrastável
+         ================================================================= -->
+    <section class="relative border-t border-line py-20 sm:py-28">
+      <div class="mx-auto grid max-w-content items-center gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
+        <div class="reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[.2em] text-muted">03 / Por trás dos dados</p>
+          <h2 class="display mt-3 text-5xl sm:text-6xl">Do bruto.<br/><span class="text-gradient">Ao estruturado.</span></h2>
+          <p class="mt-6 max-w-sm text-muted">Um documento. Várias etapas. Arraste para ver um texto confuso de edital virar dados prontos para análise com IA generativa.</p>
+          <p class="mt-6 font-mono text-[11px] uppercase tracking-wider text-muted">LLM · extração · validação · JSON</p>
+        </div>
+
+        <div class="reveal compare relative aspect-[16/10] select-none overflow-hidden rounded-lg border border-line bg-card font-mono text-[11px] leading-5 sm:text-xs">
+          <!-- ANTES: texto bruto (EDITAR: troque pelo seu exemplo real) -->
+          <div class="absolute inset-0 p-5 text-zinc-500 sm:p-7">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-zinc-600">entrada.pdf</p>
+            <p>EDITAL Nº 001/2025 — ... as inscrições serão realizadas no período de 10/03 a 25/03, exclusivamente via internet ... a taxa de inscrição será de R$ 150,00 ... o candidato deverá possuir idade máxima de 30 anos na data da matrícula, ... nível superior completo em qualquer área ... prova objetiva prevista para 18/05 ... vagas: 300 (ampla), 60 (cotas) ... conforme Anexo II ...</p>
+            <span class="absolute bottom-4 left-5 border border-line bg-base px-2 py-0.5 text-[10px] uppercase text-zinc-500 sm:left-7">antes</span>
+          </div>
+          <!-- DEPOIS: dado estruturado -->
+          <div class="after absolute inset-0 bg-base p-5 sm:p-7">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-cyan">saida.json</p>
+<pre class="text-zinc-300">{
+  <span class="text-cyan">"edital"</span>: <span class="text-emerald-400">"001/2025"</span>,
+  <span class="text-cyan">"inscricao"</span>: { <span class="text-cyan">"inicio"</span>: <span class="text-emerald-400">"10/03"</span>, <span class="text-cyan">"fim"</span>: <span class="text-emerald-400">"25/03"</span> },
+  <span class="text-cyan">"taxa"</span>: <span class="text-blue-400">150.00</span>,
+  <span class="text-cyan">"idade_max"</span>: <span class="text-blue-400">30</span>,
+  <span class="text-cyan">"escolaridade"</span>: <span class="text-emerald-400">"superior"</span>,
+  <span class="text-cyan">"prova"</span>: <span class="text-emerald-400">"18/05"</span>,
+  <span class="text-cyan">"vagas"</span>: { <span class="text-cyan">"ampla"</span>: <span class="text-blue-400">300</span>, <span class="text-cyan">"cotas"</span>: <span class="text-blue-400">60</span> }
+}</pre>
+            <span class="absolute bottom-4 right-5 border border-accent/60 bg-accent/10 px-2 py-0.5 text-[10px] uppercase text-cyan sm:right-7">depois</span>
+          </div>
+          <!-- Alça -->
+          <div class="handle pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-cyan">
+            <span class="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-cyan bg-base text-cyan shadow-[0_0_24px_rgba(6,182,212,.5)]">⇆</span>
+          </div>
+          <input id="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois" class="absolute inset-0 z-20 h-full w-full opacity-0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 / SOBRE + STACK
+         ================================================================= -->
+    <section id="sobre" class="relative scroll-mt-16 border-t border-line py-20 sm:py-28">
+      <div class="mx-auto max-w-content px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-[1.2fr_.8fr]">
+          <div class="reveal">
+            <p class="font-mono text-[11px] uppercase tracking-[.2em] text-muted">04 / Sobre mim</p>
+            <h2 class="display mt-3 text-5xl sm:text-6xl lg:text-7xl">Não é só sobre dados.<br/>É sobre <span class="text-gradient">decisões.</span></h2>
+          </div>
+          <!-- EDITAR: texto sobre você -->
+          <div class="reveal space-y-4 self-end text-muted">
+            <p>Sou <span class="text-ink">João Pedro Figueredo da Cunha</span>, estudante do Bacharelado Interdisciplinar em Inteligência Artificial na UFT, em Palmas.</p>
+            <p>Atuo com análise de sistemas, homologação e automação de testes em serviços digitais do Governo do Tocantins — o que me ensinou rigor com dados e a transformar tarefas repetitivas em pipelines confiáveis.</p>
+            <p>Gosto de pegar problemas reais e convertê-los em sistemas inteligentes com Python, dados e Machine Learning.</p>
+          </div>
+        </div>
+
+        <!-- Stack por categoria -->
+        <div id="stack" class="mt-16 grid gap-5 md:grid-cols-3">
+          <div class="reveal glow-card rounded-lg border border-line p-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-cyan">{ } Linguagens &amp; Dados</p>
+            <ul class="mt-5 space-y-2 font-mono text-sm">
+              <li class="flex justify-between border-b border-line pb-2"><span>Python</span><span class="text-[11px] text-muted">principal</span></li>
+              <li class="border-b border-line pb-2">SQL</li><li class="border-b border-line pb-2">Pandas</li><li>NumPy</li>
+            </ul>
+          </div>
+          <div class="reveal glow-card rounded-lg border border-line p-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-cyan">∑ IA &amp; Algoritmos</p>
+            <ul class="mt-5 space-y-2 font-mono text-sm">
+              <li class="border-b border-line pb-2">Machine Learning</li><li class="border-b border-line pb-2">Estruturas de Dados</li><li class="border-b border-line pb-2">Grafos</li><li>Sistemas de Recomendação</li>
+            </ul>
+          </div>
+          <div class="reveal glow-card rounded-lg border border-line p-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-cyan">&gt;_ Automação &amp; Ferramentas</p>
+            <ul class="mt-5 space-y-2 font-mono text-sm">
+              <li class="border-b border-line pb-2">Playwright</li><li class="border-b border-line pb-2">Git / GitHub</li><li class="border-b border-line pb-2">Linux / PowerShell</li><li>APIs REST</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         05 / TRAJETÓRIA — linha do tempo
+         ================================================================= -->
+    <section id="trajetoria" class="relative scroll-mt-16 border-t border-line py-20 sm:py-28">
+      <div class="mx-auto max-w-content px-5 sm:px-8">
+        <div class="reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[.2em] text-muted">05 / Trajetória</p>
+          <h2 class="display mt-3 text-5xl sm:text-6xl">Sempre em movimento.<br/><span class="text-gradient">Sempre construindo.</span></h2>
+        </div>
+
+        <div class="mt-14 grid gap-12 lg:grid-cols-[1.2fr_.8fr]">
+          <!-- Linha do tempo (EDITAR: datas e itens) -->
+          <ol class="reveal relative border-l border-accent pl-0">
+            <li class="grid grid-cols-[7.5rem_1fr] gap-4 py-5 sm:grid-cols-[9rem_1fr]">
+              <span class="relative pl-5 font-mono text-[11px] uppercase text-muted before:absolute before:-left-[5px] before:top-1.5 before:h-2.5 before:w-2.5 before:rounded-full before:bg-accent">— 2029</span>
+              <div><p class="font-semibold">BI em Inteligência Artificial</p><p class="text-sm text-muted">Universidade Federal do Tocantins</p></div>
+            </li>
+            <li class="grid grid-cols-[7.5rem_1fr] gap-4 py-5 sm:grid-cols-[9rem_1fr]">
+              <span class="relative pl-5 font-mono text-[11px] uppercase text-muted before:absolute before:-left-[5px] before:top-1.5 before:h-2.5 before:w-2.5 before:rounded-full before:bg-accent">Atual</span>
+              <div><p class="font-semibold">Analista de QA / Homologação</p><p class="text-sm text-muted">Agência de Tecnologia da Informação do Tocantins (ATI)</p></div>
+            </li>
+            <li class="grid grid-cols-[7.5rem_1fr] gap-4 py-5 sm:grid-cols-[9rem_1fr]">
+              <span class="relative pl-5 font-mono text-[11px] uppercase text-muted before:absolute before:-left-[5px] before:top-1.5 before:h-2.5 before:w-2.5 before:rounded-full before:bg-zinc-600">2023 — 2025</span>
+              <!-- EDITAR: nome da empresa -->
+              <div><p class="font-semibold">Jovem Aprendiz</p><p class="text-sm text-muted">[Nome da empresa]</p></div>
+            </li>
+            <li class="grid grid-cols-[7.5rem_1fr] gap-4 py-5 sm:grid-cols-[9rem_1fr]">
+              <span class="relative pl-5 font-mono text-[11px] uppercase text-muted before:absolute before:-left-[5px] before:top-1.5 before:h-2.5 before:w-2.5 before:rounded-full before:bg-zinc-600">1 ano</span>
+              <div><p class="font-semibold">Ciência da Computação</p><p class="text-sm text-muted">Base antes da migração para IA</p></div>
+            </li>
+          </ol>
+
+          <!-- Comunidade -->
+          <div class="reveal">
+            <h3 class="display text-3xl">Pequenas vitórias.<br/><span class="text-accent">Grande significado.</span></h3>
+            <ul class="mt-6 divide-y divide-line border-y border-line text-sm">
+              <li class="flex items-center justify-between gap-4 py-4"><div><p class="font-semibold">Diretor de Comunicações</p><p class="text-muted">Centro Acadêmico de IA · UFT</p></div><span class="text-muted">↗</span></li>
+              <li class="flex items-center justify-between gap-4 py-4"><div><p class="font-semibold">SINERG.IA</p><p class="text-muted">Organização estudantil do curso de IA</p></div><span class="text-muted">↗</span></li>
+              <li class="flex items-center justify-between gap-4 py-4"><div><p class="font-semibold">PITIA</p><p class="text-muted">Evento de inovação tecnológica da UFT</p></div><span class="text-muted">↗</span></li>
+              <li class="flex items-center justify-between gap-4 py-4"><div><p class="font-semibold">Extensão em programação</p><p class="text-muted">Lógica em C para alunos da rede pública</p></div><span class="text-muted">↗</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         06 / CONTATO
+         ================================================================= -->
+    <section id="contato" class="relative scroll-mt-16 border-t border-line py-20 sm:py-28">
+      <span class="cross right-[5%] top-16"></span><span class="cross left-[40%] bottom-12 hidden lg:block"></span>
+      <div class="mx-auto grid max-w-content gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1fr_.9fr] lg:items-center">
+        <div class="reveal">
+          <p class="font-mono text-[11px] uppercase tracking-[.2em] text-muted">06 / Seu próximo projeto</p>
+          <h2 class="display mt-3 text-6xl sm:text-7xl">Vamos trabalhar<br/>juntos<span class="text-cyan">.</span></h2>
+          <p class="mt-6 text-muted">Tem um problema com dados para resolver?<br/>Vamos construir algo que funcione de verdade.</p>
+                    <a href="mailto:cunha.joao@mail.uft.edu.br" class="group mt-8 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-cyan">
+            <span class="grid h-10 w-10 place-items-center rounded-full border border-line transition group-hover:border-cyan">↗</span> Iniciar conversa
+          </a>
+        </div>
+
+        <ul class="reveal divide-y divide-line border-y border-line text-sm">
+          <!-- E-mail copiável -->
+          <li>
+            <button id="copy-email" data-email="cunha.joao@mail.uft.edu.br" class="flex w-full items-center gap-4 py-5 text-left transition hover:text-cyan">
+              <svg class="h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" d="M3 7l9 6 9-6"/></svg>
+              <span class="flex-1"><span class="block font-mono text-[10px] uppercase text-muted">E-mail · clique para copiar</span><span class="block truncate">cunha.joao@mail.uft.edu.br</span></span>
+              <span id="copy-label" class="font-mono text-[11px] text-muted">copiar</span>
+            </button>
+          </li>
+          <li>
+                        <a href="https://www.linkedin.com/in/jo%C3%A3o-pedro-figueredo" target="_blank" rel="noopener" class="flex items-center gap-4 py-5 transition hover:text-cyan">
+              <svg class="h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              <span class="flex-1"><span class="block font-mono text-[10px] uppercase text-muted">LinkedIn</span>/in/joão-pedro-figueredo</span><span class="text-muted">↗</span>
+            </a>
+          </li>
+          <li>
+                        <a href="https://github.com/joaopedro-fc" target="_blank" rel="noopener" class="flex items-center gap-4 py-5 transition hover:text-cyan">
+              <svg class="h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+              <span class="flex-1"><span class="block font-mono text-[10px] uppercase text-muted">GitHub</span>@joaopedro-fc</span><span class="text-muted">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/5563991080260" target="_blank" rel="noopener" class="flex items-center gap-4 py-5 transition hover:text-cyan">
+              <svg class="h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 01-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 01-1.45-5.03C2.56 6.83 6.8 2.6 12.05 2.6c2.54 0 4.92.99 6.72 2.78a9.4 9.4 0 012.77 6.71c0 5.23-4.25 9.47-9.5 9.47zm8.08-17.56A11.33 11.33 0 0012.04.6C5.75.6.63 5.7.63 11.98c0 2 .53 3.96 1.52 5.69L.53 23.6l6.06-1.59a11.42 11.42 0 005.45 1.39h.01c6.29 0 11.41-5.1 11.41-11.38 0-3.04-1.18-5.9-3.34-8.06z"/></svg>
+              <span class="flex-1"><span class="block font-mono text-[10px] uppercase text-muted">WhatsApp</span>(63) 99108-0260</span><span class="text-muted">↗</span>
+            </a>
+          </li>
+          <li class="flex items-center gap-4 py-5">
+            <svg class="h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 1114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span><span class="block font-mono text-[10px] uppercase text-muted">Base</span>Palmas — Tocantins, Brasil</span>
+          </li>
+        </ul>
+
+        <!-- Card destaque -->
+        <div class="reveal glow-card relative overflow-hidden rounded-lg border border-line p-6">
+          <div class="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+          <p class="relative font-mono text-[10px] uppercase tracking-wider text-muted">joaopedro.py</p>
+          <p class="display relative mt-16 text-5xl">Faça os dados<br/><span class="text-gradient">falarem.</span></p>
+          <p class="relative mt-4 font-mono text-[11px] text-muted">&gt;&gt;&gt; modelo.predict(problema) <span class="text-emerald-400">✓</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-content flex-col items-center justify-between gap-3 px-5 py-8 font-mono text-[11px] uppercase tracking-wider text-muted sm:flex-row sm:px-8">
+      <p>© <span id="year"></span> João Pedro Figueredo da Cunha</p>
+      <a href="#topo" class="transition hover:text-ink">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-md border border-line bg-card px-4 py-2.5 font-mono text-xs opacity-0 shadow-xl transition-all duration-300">✓ E-mail copiado</div>
+
+  <script>
+  {
+    /* ------------------------------------------------------------------
+       Utilidades da página
+       ------------------------------------------------------------------ */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+      const s = window.scrollY > 12;
+      navbar.classList.toggle('bg-base/80', s); navbar.classList.toggle('backdrop-blur-xl', s);
+      navbar.classList.toggle('border-line', s); navbar.classList.toggle('border-transparent', !s);
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    const menuBtn = document.getElementById('menu-btn'), mobileMenu = document.getElementById('mobile-menu');
+    const toggleMenu = (open) => {
+      mobileMenu.classList.toggle('hidden', !open);
+      document.getElementById('icon-open').classList.toggle('hidden', open);
+      document.getElementById('icon-close').classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    menuBtn.addEventListener('click', () => toggleMenu(mobileMenu.classList.contains('hidden')));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+    // Nome gigante: alinha o espaço entre "JOÃO" e "PEDRO" com a foto, para nenhuma letra ficar escondida
+    const gigante = document.getElementById('giant');
+    const alinharNome = () => {
+      const foto = document.querySelector('#topo img') || document.getElementById('photo-fallback');
+      if (!foto) return;
+      gigante.style.transform = '';
+      const a = document.getElementById('giant-a').getBoundingClientRect();
+      const b = document.getElementById('giant-b').getBoundingClientRect();
+      const f = foto.getBoundingClientRect(), p = gigante.parentElement.getBoundingClientRect();
+      if (!f.width) return;
+      let dx = (f.left + f.width / 2) - (a.right + b.left) / 2;
+      dx = Math.max(p.left - a.left, Math.min(p.right - b.right, dx));
+      gigante.style.transform = `translateX(${dx}px)`;
+    };
+    alinharNome();
+    addEventListener('resize', alinharNome);
+    addEventListener('load', alinharNome);
+    document.querySelector('#topo img')?.addEventListener('load', alinharNome);
+    document.fonts?.ready.then(alinharNome);
+
+    document.querySelectorAll('.glow-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - r.left}px`);
+        card.style.setProperty('--y', `${e.clientY - r.top}px`);
+      });
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const secObs = new IntersectionObserver((es) => es.forEach(e => {
+      if (e.isIntersecting) navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${e.target.id}`));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    ['projetos','conquistas','sobre','trajetoria','contato'].forEach(id => secObs.observe(document.getElementById(id)));
+
+    // Comparador antes/depois
+    const range = document.getElementById('compare-range');
+    const compare = range.closest('.compare');
+    const setPos = () => compare.style.setProperty('--pos', `${range.value}%`);
+    range.addEventListener('input', setPos); setPos();
+
+    // Copiar e-mail
+    const copyBtn = document.getElementById('copy-email'), copyLabel = document.getElementById('copy-label'), toast = document.getElementById('toast');
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try { await navigator.clipboard.writeText(email); }
+      catch { const t = document.createElement('textarea'); t.value = email; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+      copyLabel.textContent = 'copiado ✓'; copyLabel.classList.add('text-emerald-400');
+      toast.classList.remove('opacity-0','translate-y-4');
+      setTimeout(() => { copyLabel.textContent = 'copiar'; copyLabel.classList.remove('text-emerald-400'); toast.classList.add('opacity-0','translate-y-4'); }, 2000);
+    });
+
+    /* ------------------------------------------------------------------
+       SETINHAS
+       1) Ao rolar a página, cada bloco que entra na tela é "construído"
+          por 3 setinhas: elas puxam uma caixa de seleção (estilo Figma)
+          e o bloco aparece.
+       2) Depois, voltam a vagar e, perto do mouse, giram em volta dele.
+       3) Clique espalha o enxame.
+       EDITAR: ajuste CONFIG para mudar o comportamento.
+       ------------------------------------------------------------------ */
+    const CONFIG = {
+      quantidade: innerWidth < 768 ? 21 : 48,
+      cores: ['#F4F4F5', '#06B6D4', '#3B82F6', '#67E8F9', '#93C5FD', '#A78BFA'],
+      raioAtracao: 380,       // distância em que o mouse puxa as setinhas
+      raioOrbita: [50, 125],  // raio mín/máx do giro
+      velSolta: .7,           // vagando
+      velOrbita: 1.5,         // girando no cursor (mais devagar)
+      forcaGiro: .07,         // quanto "empurra" de lado no giro
+      velConstrucao: 15,      // indo construir um bloco
+      setinhasPorBloco: 3,
+      tamanho: [9, 14],
+    };
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvas = document.getElementById('swarm');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+
+    const resize = () => {
+      const DPR = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      canvas.width = W * DPR; canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    };
+    addEventListener('resize', resize); resize();
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const boids = Array.from({ length: CONFIG.quantidade }, () => {
+      const ang = Math.random() * Math.PI * 2;
+      return {
+        x: Math.random() * W, y: Math.random() * H,
+        vx: Math.cos(ang) * CONFIG.velSolta, vy: Math.sin(ang) * CONFIG.velSolta,
+        cor: CONFIG.cores[(Math.random() * CONFIG.cores.length) | 0],
+        size: rand(...CONFIG.tamanho), orbit: rand(...CONFIG.raioOrbita),
+        dir: Math.random() < .85 ? 1 : -1, wander: Math.random() * Math.PI * 2, ang,
+        task: null, slot: 0,
+      };
+    });
+
+    /* ---------- Construção dos blocos ---------- */
+    const tasks = [];
+    const T_GROW = 480, T_GROW_LEN = 720, T_RELEASE = 1350, T_END = 1700;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const labelOf = (el) => el.dataset.label
+      || (el.querySelector('h2') ? 'Título' : ({ ARTICLE: 'Card', OL: 'Lista', UL: 'Lista' }[el.tagName] || 'Frame'));
+    const show = (el) => el.classList.add('is-visible');
+
+    function build(el) {
+      const r = el.getBoundingClientRect();
+      if (reduce || r.width < 8 || r.height < 8) return show(el);
+      const livres = boids.filter(b => !b.task)
+        .sort((a, b) => Math.hypot(a.x - r.left, a.y - r.top) - Math.hypot(b.x - r.left, b.y - r.top));
+      const grupo = livres.slice(0, CONFIG.setinhasPorBloco);
+      if (!grupo.length) return show(el);
+      // pequeno atraso entre blocos que entram juntos, para ficar em cascata
+      const atraso = tasks.filter(t => performance.now() - t.start < T_GROW).length * 110;
+      const t = { el, boids: grupo, start: performance.now() + atraso, label: labelOf(el), shown: false };
+      grupo.forEach((b, i) => { b.task = t; b.slot = i; });
+      tasks.push(t);
+    }
+
+    // Desfaz um bloco: some e libera as setinhas que estavam nele
+    function unbuild(el) {
+      for (let i = tasks.length - 1; i >= 0; i--) {
+        if (tasks[i].el !== el) continue;
+        tasks[i].boids.forEach(b => { b.task = null; });
+        tasks.splice(i, 1);
+      }
+      el.classList.remove('is-visible');
+    }
+    const emConstrucao = (el) => tasks.some(t => t.el === el && !t.shown);
+
+    // Entrou na tela → constrói. Saiu por baixo (rolando para cima) → some,
+    // para ser construído de novo quando você rolar para baixo.
+    const revealObs = new IntersectionObserver((es) => es.forEach(e => {
+      const el = e.target;
+      if (e.isIntersecting) {
+        if (!el.classList.contains('is-visible') && !emConstrucao(el)) build(el);
+      } else if (e.boundingClientRect.top > 0) {
+        unbuild(el);
+      }
+    }), { threshold: .15, rootMargin: '0px 0px -30px 0px' });
+    const iniciarBlocos = () => document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ---------- Mouse ---------- */
+    const mouse = { x: -9999, y: -9999, last: 0, inside: false };
+    let alvoIntro = null;
+    addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.last = performance.now(); mouse.inside = true; }, { passive: true });
+    document.addEventListener('pointerleave', () => { mouse.inside = false; });
+    addEventListener('blur', () => { mouse.inside = false; });
+    addEventListener('pointerdown', (e) => {
+      boids.forEach(b => {
+        if (b.task) return;
+        const dx = b.x - e.clientX, dy = b.y - e.clientY, d = Math.hypot(dx, dy) || 1;
+        if (d < 220) { const f = (220 - d) / 220 * 8; b.vx += dx / d * f; b.vy += dy / d * f; }
+      });
+    });
+
+    /* ---------- Desenho ---------- */
+    const TIP = Math.atan2(-15, -5);
+    const drawArrow = (b) => {
+      const heading = Math.atan2(b.vy, b.vx);
+      let diff = heading - b.ang; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      b.ang += diff * .18;
+      const s = b.size / 16;
+      ctx.save();
+      ctx.translate(b.x, b.y); ctx.rotate(b.ang - TIP); ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(0, 16); ctx.lineTo(4.2, 12.2); ctx.lineTo(7, 18.4);
+      ctx.lineTo(9.6, 17.2); ctx.lineTo(6.9, 11.2); ctx.lineTo(12, 11.2); ctx.closePath();
+      ctx.fillStyle = b.cor; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(10,10,11,.85)'; ctx.stroke();
+      ctx.restore();
+    };
+
+    const drawBox = (t, now) => {
+      if (!t.box) return;
+      const el = now - t.start;
+      const alpha = el > T_RELEASE ? Math.max(0, 1 - (el - T_RELEASE) / (T_END - T_RELEASE)) : 1;
+      if (alpha <= 0) return;
+      const { x, y, w, h } = t.box;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(6,182,212,.05)'; ctx.fillRect(x, y, w, h);
+      ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2; ctx.strokeStyle = '#06B6D4'; ctx.strokeRect(x + .5, y + .5, w, h);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#F4F4F5';
+      for (const [cx, cy] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) {
+        ctx.fillRect(cx - 3, cy - 3, 6, 6); ctx.strokeRect(cx - 3, cy - 3, 6, 6);
+      }
+      // etiqueta "Card · 368 × 412"
+      const txt = `${t.label}  ${Math.round(w)} × ${Math.round(h)}`;
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      const tw = ctx.measureText(txt).width + 12;
+      const ly = y - 22 < 66 ? y + 6 : y - 22;
+      ctx.fillStyle = '#3B82F6'; ctx.fillRect(x, ly, tw, 17);
+      ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 6, ly + 12);
+      ctx.restore();
+    };
+
+    /* ---------- Física ---------- */
+    const step = (now) => {
+      // atualiza caixas e libera setinhas dos blocos prontos
+      for (let i = tasks.length - 1; i >= 0; i--) {
+        const t = tasks[i], el = now - t.start;
+        if (el < 0) continue;
+        const r = t.el.getBoundingClientRect();
+        const p = el < T_GROW ? 0 : ease(Math.min(1, (el - T_GROW) / T_GROW_LEN));
+        t.box = { x: r.left, y: r.top, w: Math.max(2, r.width * p), h: Math.max(2, r.height * p) };
+        if (!t.shown && p > .55) { show(t.el); t.shown = true; }
+        if (el > T_RELEASE && t.boids.length) {
+          t.boids.forEach(b => { b.task = null; b.vx *= .4; b.vy *= .4; });
+          t.boids = [];
+        }
+        if (el > T_END) tasks.splice(i, 1);
+      }
+
+      let ativo = mouse.inside && (now - mouse.last) < 6000;
+      if (!ativo && alvoIntro) {          // na tela de entrada, sem mouse: giram em volta do botão
+        const r = alvoIntro.getBoundingClientRect();
+        if (r.width) { mouse.x = r.left + r.width / 2; mouse.y = r.top + r.height / 2; ativo = true; }
+      }
+      for (const b of boids) {
+        let ax = 0, ay = 0, modo = 'solta';
+
+        if (b.task && now >= b.task.start) {
+          // indo puxar a caixa: slot 0 = canto sup. esquerdo, 1 = inf. direito, 2 = sup. direito
+          const { x, y, w, h } = b.task.box;
+          const tx = b.slot === 1 ? x + w : b.slot === 2 ? x + w : x;
+          const ty = b.slot === 1 ? y + h : y;
+          const dx = tx - b.x, dy = ty - b.y, d = Math.hypot(dx, dy) || 1;
+          const sp = Math.min(CONFIG.velConstrucao, d * .18);
+          b.vx += (dx / d * sp - b.vx) * .3; b.vy += (dy / d * sp - b.vy) * .3;
+          if (d < 2) { b.vx = dx * .5 + .01; b.vy = dy * .5; }
+          b.x += b.vx; b.y += b.vy;
+          continue;
+        }
+
+        for (const o of boids) {
+          if (o === b || o.task) continue;
+          const dx = b.x - o.x, dy = b.y - o.y, d2 = dx * dx + dy * dy;
+          if (d2 < 400 && d2 > 0) { const d = Math.sqrt(d2); ax += dx / d * .1; ay += dy / d * .1; }
+        }
+
+        if (ativo) {
+          const dx = mouse.x - b.x, dy = mouse.y - b.y, d = Math.hypot(dx, dy) || 1;
+          if (d < CONFIG.raioAtracao) {
+            modo = 'orbita';
+            const nx = dx / d, ny = dy / d;
+            const mola = (d - b.orbit) * .004;
+            ax += nx * mola; ay += ny * mola;
+            ax += -ny * b.dir * CONFIG.forcaGiro; ay += nx * b.dir * CONFIG.forcaGiro;
+          }
+        }
+        if (modo === 'solta') {
+          b.wander += rand(-.25, .25);
+          ax += Math.cos(b.wander) * .03; ay += Math.sin(b.wander) * .03;
+        }
+
+        b.vx += ax; b.vy += ay;
+        const max = modo === 'orbita' ? CONFIG.velOrbita : CONFIG.velSolta;
+        const sp = Math.hypot(b.vx, b.vy) || 1;
+        if (sp > max) { const k = sp - (sp - max) * .08; b.vx = b.vx / sp * k; b.vy = b.vy / sp * k; }
+        if (sp < .2) { b.vx *= 1.2; b.vy *= 1.2; }
+
+        b.x += b.vx; b.y += b.vy;
+        if (b.x < -20) b.x = W + 20; else if (b.x > W + 20) b.x = -20;
+        if (b.y < -20) b.y = H + 20; else if (b.y > H + 20) b.y = -20;
+      }
+    };
+
+    const render = (now) => {
+      ctx.clearRect(0, 0, W, H);
+      tasks.forEach(t => drawBox(t, now));
+      boids.forEach(drawArrow);
+    };
+
+    if (reduce) {
+      render(0); addEventListener('resize', () => render(0));
+    } else {
+      let running = true;
+      const loop = (now) => { if (!running) return; step(now); render(now); requestAnimationFrame(loop); };
+      document.addEventListener('visibilitychange', () => {
+        running = !document.hidden;
+        if (running) requestAnimationFrame(loop);
+        else tasks.forEach(t => show(t.el));   // aba escondida: mostra tudo
+      });
+      requestAnimationFrame(loop);
+    }
+    /* ------------------------------------------------------------------
+       TELA DE ENTRADA
+       ------------------------------------------------------------------ */
+    {
+      const intro = document.getElementById('intro');
+      const btn = document.getElementById('intro-btn');
+      const pct = document.getElementById('intro-pct');
+      const bar = document.getElementById('intro-bar');
+      document.getElementById('intro-ano').textContent = new Date().getFullYear();
+
+      const inicio = performance.now();
+      const DUR = reduce ? 0 : 1600;           // tempo mínimo da barra
+      let carregou = document.readyState === 'complete';
+      addEventListener('load', () => { carregou = true; });
+      setTimeout(() => { carregou = true; }, 4500); // não espera para sempre
+
+      requestAnimationFrame(() => intro.classList.add('pronto'));
+      const tick = (now) => {
+        let p = DUR ? Math.min(1, (now - inicio) / DUR) : 1;
+        if (!carregou) p = Math.min(p, .9);
+        pct.textContent = Math.round(p * 100) + '%';
+        bar.style.setProperty('--p', p);
+        if (p < 1) return requestAnimationFrame(tick);
+        document.getElementById('intro-load').classList.add('hidden');
+        btn.classList.remove('hidden'); btn.classList.add('inline-flex');
+        alvoIntro = btn;
+        btn.focus({ preventScroll: true });
+      };
+      requestAnimationFrame(tick);
+
+      let aberto = true;
+      const entrar = () => {
+        if (!aberto || btn.classList.contains('hidden')) return;
+        aberto = false; alvoIntro = null;
+        // espalha as setinhas a partir do botão
+        const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        boids.forEach(b => { const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || 1; b.vx += dx / d * 6; b.vy += dy / d * 6; });
+        intro.classList.add('saindo');
+        document.documentElement.classList.remove('travado');
+        window.scrollTo(0, 0);
+        setTimeout(iniciarBlocos, reduce ? 0 : 450);   // começa a construir o topo enquanto a cortina sobe
+        setTimeout(() => intro.remove(), reduce ? 0 : 950);
+      };
+      btn.addEventListener('click', entrar);
+      addEventListener('keydown', (e) => { if (aberto && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); entrar(); } });
+    }
+  }
+  </script>
+</body>
+</html>
